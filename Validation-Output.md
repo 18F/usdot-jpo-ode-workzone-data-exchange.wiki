@@ -43,7 +43,7 @@ Error codes are based on the recommended Python JSON Schema Validator: https://g
 
 ##### JSON Schema Validator
 
-JSON Schema validator comes with its own set of error codes. The error code is the "validator" being used by the recommended [Python JSONSchema Validation](https://github.com/Julian/jsonschema). The [validation keywords](https://json-schema.org/draft-07/json-schema-validation.html#rfc.section.6) will be used as the error code.
+JSON Schema validator comes with its own set of error codes. The error code is the "validator" being used by the recommended [Python JSONSchema Validation](https://github.com/Julian/jsonschema) running the data against the [specified schema in this project](https://github.com/18F/usdot-jpo-ode-workzone-data-exchange/blob/master/schema.json). The [validation keywords](https://json-schema.org/draft-07/json-schema-validation.html#rfc.section.6) will be used as the error code.
 
 
 ### HTTP Code: 400 - Bad Request
