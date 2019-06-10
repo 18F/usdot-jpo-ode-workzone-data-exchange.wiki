@@ -190,6 +190,36 @@ Error codes are based on the recommended Python JSON Schema Validator: https://g
 
 JSON Schema validator comes with its own set of error codes. The error code is the "validator" being used by the recommended [Python JSONSchema Validation](https://github.com/Julian/jsonschema) running the data against the [specified schema in this project](https://github.com/18F/usdot-jpo-ode-workzone-data-exchange/blob/master/schema.json). The [validation keywords](https://json-schema.org/draft-07/json-schema-validation.html#rfc.section.6) will be used as the error code.
 
+#### Sample Interpretation of Errors:
+Based on the sample response above, here are the interpretations on the errors:
+
+```
+"severity": "Error"
+"code": "type"
+"message": "None is not of type '<data type>'"
+```
+
+- This happens to fields that are optional, and the data supplier decided to put in the fields but give them a value of `null`
+- The validator interpreted that if the field is optional (in the given schema), it needs to not even exist in the data.  `null` would not be an option here.
+
+```
+"severity": "Error",
+"code": "required",
+"message": "'<field>' is a required property"
+```
+
+- This happens when field is misspelled mostly
+- Use [xsd](https://github.com/usdot-jpo-ode/jpo-wzdx/blob/master/sample-files/WZDx_final01.xsd) as the truth to confirm spelling
+
+```
+"severity": "Error",
+"code": "additionalProperties",
+"message": "Additional properties are not allowed ('<field1>', '<field2>', ... were unexpected)"
+```
+
+- This happens when field is misspelled mostly
+- Use [xsd](https://github.com/usdot-jpo-ode/jpo-wzdx/blob/master/sample-files/WZDx_final01.xsd) as the truth to confirm spelling
+
 
 ### HTTP Code: 400 - Bad Request
 
