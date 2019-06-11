@@ -1,4 +1,11 @@
-## Invalid Input:
+This is a guide to show you how you can read some of the errors from the API response to fix invalid data that were submitted through the validation service.
+
+## First Pass
+Here we pass in the first dataset that composes of two workzone activities in an array.  These data do not comply exactly to the [WZDx JSON schema](https://github.com/18F/usdot-jpo-ode-workzone-data-exchange/blob/master/schema.json).  We will show you how we interpret the response to do a first pass to fix the data.
+
+### Input
+This invalid input is passed in as the POST body at https://workzone-validator.app.cloud.gov/data_ingest/api/validate.
+
 ```json
 [
   {
@@ -104,7 +111,8 @@
 ]
 ```
 
-## Response:
+### Response
+This is the HTTP 200 status response that comes back after submitting the data
 ```json
 {
     "tables": [
@@ -386,7 +394,9 @@
     "valid": false
 }
 ```
-Based on the errors, here are the items I fixed:
+
+### Fixes
+Based on the errors, here are the items we fixed:
 
 ```
 "severity": "Error"
@@ -394,7 +404,7 @@ Based on the errors, here are the items I fixed:
 "message": "None is not of type '<data type>'"
 ```
 
-- This happens mostly to fields that are optional, the data producer decided to put in the fields but give them a value of "null".  For the first row, I included a valid enum value for each of the item.  For the second row, I removed optional fields, and included a valid enum value for `closedLanes` which is required.
+- This happens mostly to fields that are optional, the data producer decided to put in the fields but give them a value of `null`.  For the first row, we included a valid enum value for each of the item.  For the second row, we removed optional fields, and included a valid enum value for `closedLanes` which is required.
 
 ```
 "severity": "Error",
@@ -402,7 +412,7 @@ Based on the errors, here are the items I fixed:
 "message": "'<field>' is a required property"
 ```
 
-- This happens when field is misspelled mostly.  I corrected the spelling for row 1.  I removed the data or corrected the spelling.
+- This happens when field is misspelled mostly.  We corrected the spelling for row 1.  We removed the data or corrected the spelling.
 
 ```
 "severity": "Error",
@@ -413,7 +423,12 @@ Based on the errors, here are the items I fixed:
 - This is the same as the error above.  The corrective actions are the same.
 
 
-## First pass to fix everything, input:
+## Second Pass:
+Based on what we fixed above, we resubmitted the data to see what other errors will come out from this.  Since in the first pass, there were field names that were misspelled, this means that the JSON object within those fields were not checked thoroughly yet.
+
+### Input:
+You can compare this input with the previous set of input to see what have changed.
+
 ```json
 [
   {
@@ -513,7 +528,9 @@ Based on the errors, here are the items I fixed:
 ]
 ```
 
-Updated Response:
+### Response
+This is the corresponding response from this updated input.  There are still errors here mostly because it starts revealing errors in the misspelled fields.
+
 ```json
 {
     "tables": [
@@ -926,11 +943,49 @@ Updated Response:
 }
 ```
 
+### Fixes
 After fixing the data, they reveal more errors because earlier some errors were not surfaced because fields are misspelled.
 
-***TODO: placeholder to describe errors and how I fix them ***
+```
+"severity": "Error",
+"code": "type",
+"message": "None is not of type '<datatype>'",
+```
 
-## Finally valid data:
+This type of errors means that `null` was supplied when it expects a specific data type.  `null` wasn't an option according to the schema.  If this data can be optional, the field should be removed as well.  For the first row, we supplied a value for the field, and for the second row, we removed the fields.
+
+```
+"severity": "Error",
+"code": "oneOf",
+"message": "{'startDateTime-est': '2017-06-12 16:30:00', 'startDateTime-ver': '2017-06-12 16:30:00', 'startDateTime-cancelled': None, 'timeConfidenceLevel': None} is valid under each of {'required': ['startDateTime-ver']}, {'required': ['startDateTime-cancelled']}, {'required': ['startDateTime-est']}",
+```
+
+There are several `oneOf` error.  They are very similar.  For this particular case, it means that we can only have one of the fields, and not more than one: `startDateTime-ver`, `startDateTime-cancelled`, `startDateTime-est`.  So the corrective action is choose one of the fields only, and removed everything else.
+
+```
+"severity": "Error",
+"code": "enum",
+"message": "None is not one of ['northbound', 'eastbound', 'southbound', 'westbound']",
+```
+
+`enum` error checks the value of the field.  If the value is not one of the choice, it will throw an error like this one.  This one means that `null` was supplied, and that was not a choice.  Corrective action is to supply a value or if the field is optional, the entire field can be removed.
+
+```
+"severity": "Error",
+"code": "additionalProperties",
+"message": "Additional properties are not allowed ('roadDirection', 'roadName', 'roadNum' were unexpected)",
+"fields": [
+    "endLocation"
+]
+```
+
+`additionalProperties` checks to see if there are fields that were not defined in the schema.  In this case, `endLocation` was given three properties: `roadDirection`, `roadName`, and `roadNum`.  They do not belong in `endLocation`.  The corrective action is to remove them.
+
+## Third Pass
+After correcting everything, this time the data will pass.
+
+### Input:
+The valid input here.
 ```json
 [
   {
@@ -999,7 +1054,9 @@ After fixing the data, they reveal more errors because earlier some errors were 
 ]
 ```
 
-### Final Response
+### Response
+The corresponding response with no errors.
+
 ```json
 {
     "tables": [
