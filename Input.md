@@ -71,7 +71,7 @@ The data will be an array of a single object.  This can be saved in a file, and 
   }
 ]
 ```
-### Sample JSON POST body with invalid data (the response will have errors) - 1 row of data
+### Sample JSON POST body with invalid data (the response will have errors)
 ```json
 [
   {
@@ -123,6 +123,56 @@ The data will be an array of a single object.  This can be saved in a file, and 
     "issuingOrganization": "CQT",
     "timeStampCreation": "2017-06-12 16:54:00",
     "timeStampUpdate": "2017-06-12 16:54:00"
+  },
+  {
+    "identifier": 5222,
+    "StartDateTime": {
+      "startDateTime-est": "2017-06-12 16:55:00",
+      "startDateTime-ver": "2017-06-12 16:55:00",
+      "startDateTime-cancelled": null,
+      "timeConfidenceLevel": null
+    },
+    "EndDateTime": {
+      "endDateTime-est": "2021-07-31 17:00:00",
+      "endDateTime-ver": "2021-07-31 17:00:00",
+      "endDateTime-cancelled": null,
+      "timeConfidenceLevel": null
+    },
+    "BeginLocation": {
+      "roadName": "US-0166",
+      "roadNum": null,
+      "roadDirection": null,
+      "latitude-est": -44.184075,
+      "latitude-ver": -44.184075,
+      "longitude-est": 29.452345,
+      "longitude-ver": 29.452345,
+      "milepost-est": 0.0,
+      "milepost-ver": 0.0,
+      "crossStreet": null
+    },
+    "EndLocation": {
+      "roadName": "US-0166",
+      "roadNum": null,
+      "roadDirection": null,
+      "latitude-est": -44.184075,
+      "latitude-ver": -44.184075,
+      "longitude-est": 29.452345,
+      "longitude-ver": 29.452345,
+      "milepost-est": 8.0,
+      "milepost-ver": 8.0,
+      "crossStreet": null
+    },
+    "wz-Status": null,
+    "totalLanes": null,
+    "openLanes": null,
+    "closedLanes": null,
+    "closedShoulders": null,
+    "workersPresent": null,
+    "RoadRestritions": null,
+    "description": "Look out for lane blocked between mm 0 - 8 for long-term road-widening project.",
+    "issuingOrganization": "CQT",
+    "timeStampCreation": "2017-06-12 17:04:00",
+    "timeStampUpdate": "2017-06-12 17:04:00"
   }
 ]
 ```
