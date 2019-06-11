@@ -31,7 +31,7 @@ The response will be a JSON object with the following items:
     - `message` - error message that describe what the error is
     - `fields` - a list of all the field names that are associated with this error.  It is like an error path to indicate which piece of data triggered an error.
 
-#### Example Value - Based on invalid data on Input page
+#### Example Value with invalid data
 
 ```json
 {
