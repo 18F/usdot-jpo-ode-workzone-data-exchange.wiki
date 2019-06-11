@@ -398,6 +398,7 @@ This is the HTTP 200 status response that comes back after submitting the data
 ### Fixes
 Based on the errors, here are the items we fixed:
 
+#### Type
 ```
 "severity": "Error"
 "code": "type"
@@ -406,6 +407,7 @@ Based on the errors, here are the items we fixed:
 
 - This happens mostly to fields that are optional, the data producer decided to put in the fields but give them a value of `null`.  For the first row, we included a valid enum value for each of the item.  For the second row, we removed optional fields, and included a valid enum value for `closedLanes` which is required.
 
+#### Required
 ```
 "severity": "Error",
 "code": "required",
@@ -414,6 +416,7 @@ Based on the errors, here are the items we fixed:
 
 - This happens when field is misspelled mostly.  We corrected the spelling for row 1.  We removed the data or corrected the spelling.
 
+#### AdditionalProperties
 ```
 "severity": "Error",
 "code": "additionalProperties",
@@ -946,6 +949,7 @@ This is the corresponding response from this updated input.  There are still err
 ### Fixes
 After fixing the data, they reveal more errors because earlier some errors were not surfaced because fields are misspelled.
 
+#### Type
 ```
 "severity": "Error",
 "code": "type",
@@ -954,6 +958,7 @@ After fixing the data, they reveal more errors because earlier some errors were 
 
 This type of errors means that `null` was supplied when it expects a specific data type.  `null` wasn't an option according to the schema.  If this data can be optional, the field should be removed as well.  For the first row, we supplied a value for the field, and for the second row, we removed the fields.
 
+#### oneOf
 ```
 "severity": "Error",
 "code": "oneOf",
@@ -962,6 +967,7 @@ This type of errors means that `null` was supplied when it expects a specific da
 
 There are several `oneOf` error.  They are very similar.  For this particular case, it means that we can only have one of the fields, and not more than one: `startDateTime-ver`, `startDateTime-cancelled`, `startDateTime-est`.  So the corrective action is choose one of the fields only, and removed everything else.
 
+#### Enum
 ```
 "severity": "Error",
 "code": "enum",
@@ -970,6 +976,7 @@ There are several `oneOf` error.  They are very similar.  For this particular ca
 
 `enum` error checks the value of the field.  If the value is not one of the choice, it will throw an error like this one.  This one means that `null` was supplied, and that was not a choice.  Corrective action is to supply a value or if the field is optional, the entire field can be removed.
 
+#### AdditionalProperties
 ```
 "severity": "Error",
 "code": "additionalProperties",
