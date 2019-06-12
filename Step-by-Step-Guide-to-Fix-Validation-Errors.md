@@ -1,7 +1,7 @@
-This is a guide to show you how you can read some of the errors from the API response to fix invalid data that were submitted through the validation service.
+This section will show you how you can read some of the errors from the API response to fix invalid data that were submitted through the validation service.
 
 ## First Pass
-Here we pass in the first dataset that composes of two workzone activities in an array.  These data do not comply exactly to the [WZDx JSON schema](https://github.com/18F/usdot-jpo-ode-workzone-data-exchange/blob/master/schema.json).  We will show you how we interpret the response to do a first pass to fix the data.
+Here we pass in the first dataset that composes of two workzone activities in an array.  These data do not comply exactly to the [WZDx JSON schema](https://github.com/18F/usdot-jpo-ode-workzone-data-exchange/blob/master/schema.json).  The following shows how we interpret the response to do a first pass to fix the data.
 
 ### Input
 This invalid input is passed in as the POST body at https://workzone-validator.app.cloud.gov/data_ingest/api/validate.
